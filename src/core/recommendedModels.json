@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05",
+  "models": [
+    {
+      "id": "qwen2.5-0.5b-q4km",
+      "name": "Qwen2.5 0.5B Instruct",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "sizeBytes": 491400032,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "quantization": "Q4_K_M",
+      "contextLength": 32768,
+      "parameterSize": "0.5B",
+      "minRamGB": 3,
+      "license": {
+        "name": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "requiresAgreement": false
+      },
+      "chatTemplateHint": "chatml",
+      "description": "Tiny and fast. Good for quick replies on any device."
+    },
+    {
+      "id": "llama3.2-1b-q4km",
+      "name": "Llama 3.2 1B Instruct",
+      "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF",
+      "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+      "sizeBytes": 807694464,
+      "sha256": "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83",
+      "quantization": "Q4_K_M",
+      "contextLength": 131072,
+      "parameterSize": "1B",
+      "minRamGB": 4,
+      "license": {
+        "name": "Llama 3.2 Community License",
+        "url": "https://www.llama.com/llama3_2/license/",
+        "requiresAgreement": true
+      },
+      "chatTemplateHint": "llama3",
+      "description": "Meta's compact assistant model. Solid general chat."
+    },
+    {
+      "id": "gemma3-1b-q4km",
+      "name": "Gemma 3 1B Instruct",
+      "repo": "unsloth/gemma-3-1b-it-GGUF",
+      "file": "gemma-3-1b-it-Q4_K_M.gguf",
+      "sizeBytes": 806058272,
+      "sha256": "8270790f3ab69fdfe860b7b64008d9a19986d8df7e407bb018184caa08798ebd",
+      "quantization": "Q4_K_M",
+      "contextLength": 32768,
+      "parameterSize": "1B",
+      "minRamGB": 4,
+      "license": {
+        "name": "Gemma Terms of Use",
+        "url": "https://ai.google.dev/gemma/terms",
+        "requiresAgreement": true
+      },
+      "chatTemplateHint": "gemma",
+      "description": "Google's small Gemma 3 model."
+    },
+    {
+      "id": "smollm2-1.7b-q4km",
+      "name": "SmolLM2 1.7B Instruct",
+      "repo": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+      "file": "SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+      "sizeBytes": 1055609824,
+      "sha256": "77665ea4815999596525c636fbeb56ba8b080b46ae85efef4f0d986a139834d7",
+      "quantization": "Q4_K_M",
+      "contextLength": 8192,
+      "parameterSize": "1.7B",
+      "minRamGB": 4,
+      "license": {
+        "name": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "requiresAgreement": false
+      },
+      "chatTemplateHint": "chatml",
+      "description": "Hugging Face's efficient small model."
+    },
+    {
+      "id": "qwen3-1.7b-q4km",
+      "name": "Qwen3 1.7B",
+      "repo": "unsloth/Qwen3-1.7B-GGUF",
+      "file": "Qwen3-1.7B-Q4_K_M.gguf",
+      "sizeBytes": 1107409472,
+      "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+      "quantization": "Q4_K_M",
+      "contextLength": 32768,
+      "parameterSize": "1.7B",
+      "minRamGB": 4,
+      "license": {
+        "name": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "requiresAgreement": false
+      },
+      "chatTemplateHint": "chatml",
+      "description": "Reasoning-capable small model with thinking mode."
+    },
+    {
+      "id": "qwen3-1.7b-q5km",
+      "name": "Qwen3 1.7B (higher quality)",
+      "repo": "unsloth/Qwen3-1.7B-GGUF",
+      "file": "Qwen3-1.7B-Q5_K_M.gguf",
+      "sizeBytes": 1257880128,
+      "sha256": "b0949de5b2e06cbed6aa96517f9bd8afb334584b6f95ee83479292ff4bdd8ed3",
+      "quantization": "Q5_K_M",
+      "contextLength": 32768,
+      "parameterSize": "1.7B",
+      "minRamGB": 6,
+      "license": {
+        "name": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "requiresAgreement": false
+      },
+      "chatTemplateHint": "chatml",
+      "description": "Same model, Q5_K_M for slightly better answers."
+    },
+    {
+      "id": "llama3.2-3b-q4km",
+      "name": "Llama 3.2 3B Instruct",
+      "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+      "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+      "sizeBytes": 2019377696,
+      "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+      "quantization": "Q4_K_M",
+      "contextLength": 131072,
+      "parameterSize": "3B",
+      "minRamGB": 6,
+      "license": {
+        "name": "Llama 3.2 Community License",
+        "url": "https://www.llama.com/llama3_2/license/",
+        "requiresAgreement": true
+      },
+      "chatTemplateHint": "llama3",
+      "description": "Stronger Llama for newer devices."
+    },
+    {
+      "id": "phi3.5-mini-q4km",
+      "name": "Phi-3.5 mini Instruct",
+      "repo": "bartowski/Phi-3.5-mini-instruct-GGUF",
+      "file": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+      "sizeBytes": 2393232672,
+      "sha256": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+      "quantization": "Q4_K_M",
+      "contextLength": 131072,
+      "parameterSize": "3.8B",
+      "minRamGB": 6,
+      "license": {
+        "name": "MIT",
+        "url": "https://opensource.org/license/mit",
+        "requiresAgreement": false
+      },
+      "chatTemplateHint": "phi3",
+      "description": "Microsoft's 3.8B model, strong at reasoning and code."
+    },
+    {
+      "id": "qwen3-4b-q4km",
+      "name": "Qwen3 4B",
+      "repo": "unsloth/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf",
+      "sizeBytes": 2497281312,
+      "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a",
+      "quantization": "Q4_K_M",
+      "contextLength": 32768,
+      "parameterSize": "4B",
+      "minRamGB": 8,
+      "license": {
+        "name": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "requiresAgreement": false
+      },
+      "chatTemplateHint": "chatml",
+      "description": "Best quality in this list for 8 GB devices."
+    },
+    {
+      "id": "smolvlm2-2.2b-q4km",
+      "name": "SmolVLM2 2.2B (vision)",
+      "repo": "ggml-org/SmolVLM2-2.2B-Instruct-GGUF",
+      "file": "SmolVLM2-2.2B-Instruct-Q4_K_M.gguf",
+      "sizeBytes": 1112602656,
+      "sha256": "0cf76814555b8665149075b74ab6b5c1d428ea1d3d01c1918c12012e8d7c9f58",
+      "quantization": "Q4_K_M",
+      "contextLength": 8192,
+      "parameterSize": "2.2B",
+      "minRamGB": 6,
+      "license": {
+        "name": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "requiresAgreement": false
+      },
+      "chatTemplateHint": "smolvlm",
+      "description": "Understands photos. Ask questions about images.",
+      "mmproj": {
+        "file": "mmproj-SmolVLM2-2.2B-Instruct-Q8_0.gguf",
+        "sizeBytes": 592523200,
+        "sha256": "ae07ea1facd07dd3230c4483b63e8cda96c6944ad2481f33d531f79e892dd024"
+      }
+    },
+    {
+      "id": "qwen2.5-vl-3b-q4km",
+      "name": "Qwen2.5-VL 3B (vision)",
+      "repo": "ggml-org/Qwen2.5-VL-3B-Instruct-GGUF",
+      "file": "Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+      "sizeBytes": 1929901056,
+      "sha256": "d02fe9b69ad8cadbbd228e387667af66612c44bed29ffc8eb1e7caf9ac486c12",
+      "quantization": "Q4_K_M",
+      "contextLength": 32768,
+      "parameterSize": "3B",
+      "minRamGB": 8,
+      "license": {
+        "name": "Apache 2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "requiresAgreement": false
+      },
+      "chatTemplateHint": "chatml",
+      "description": "Strong vision model: documents, charts, photos.",
+      "mmproj": {
+        "file": "mmproj-Qwen2.5-VL-3B-Instruct-Q8_0.gguf",
+        "sizeBytes": 844757728,
+        "sha256": "980c9b2f78c04e6cff93d277ada09e768394f112d75db3b4e9dea8a69f9fb904"
+      }
+    },
+    {
+      "id": "gemma3-4b-q4km",
+      "name": "Gemma 3 4B (vision)",
+      "repo": "ggml-org/gemma-3-4b-it-GGUF",
+      "file": "gemma-3-4b-it-Q4_K_M.gguf",
+      "sizeBytes": 2489757856,
+      "sha256": "882e8d2db44dc554fb0ea5077cb7e4bc49e7342a1f0da57901c0802ea21a0863",
+      "quantization": "Q4_K_M",
+      "contextLength": 131072,
+      "parameterSize": "4B",
+      "minRamGB": 8,
+      "license": {
+        "name": "Gemma Terms of Use",
+        "url": "https://ai.google.dev/gemma/terms",
+        "requiresAgreement": true
+      },
+      "chatTemplateHint": "gemma",
+      "description": "Google's multimodal Gemma 3. Needs an 8 GB device.",
+      "mmproj": {
+        "file": "mmproj-model-f16.gguf",
+        "sizeBytes": 851251104,
+        "sha256": "8c0fb064b019a6972856aaae2c7e4792858af3ca4561be2dbf649123ba6c40cb"
+      }
+    }
+  ]
+}

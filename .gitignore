@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.orchestrator/runs/
+.DS_Store
+*.tsbuildinfo
+public/test-models/
+.orchestrator/worker.log
+.orchestrator/queue.txt
+.orchestrator/queue.done
