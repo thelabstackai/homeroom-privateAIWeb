@@ -166,3 +166,8 @@ To get HTTPS for a home server without opening ports, use Cloudflare Tunnel (opt
 | PocketPal AI | MIT, © 2024 Asghar Ghorbani | The model-management design is inspired by it. No code was copied or ported. |
 
 All notices are shown in the app under **Settings → About and acknowledgements**. Each model has its own license, which the app shows before every download; gated and non-open licenses need an explicit "I agree".
+
+## Live deployment
+
+Production: https://llm.gulshadansari.in, served by Cloudflare Workers static assets (no server code).
+`wrangler.toml` holds the config. Deploy with `npm run deploy` after `npx wrangler login`.
