@@ -1,5 +1,18 @@
 # Homeroom Private AI — Web
 
+**Try it: https://llm.gulshadansari.in**
+
+A private AI chat that runs inside your browser:
+
+- **Your chats stay private.** The AI model runs on your own device, so nothing is sent to ChatGPT, Gemini or any other AI company.
+- **Nothing to install.** Open the link, set a passcode and pick a model.
+- **Encrypted.** Your chats are encrypted and stay in your browser.
+- **Works offline.** After the one-time model download, you don't need an internet connection.
+
+It works best in Chrome or Edge on a laptop. Start with a small model (about 0.5–1 GB).
+
+---
+
 The browser edition of Homeroom Private AI. It is a private AI chat that works as a static web app (an installable PWA):
 
 - **On-device models.** GGUF models run inside the browser with llama.cpp compiled to WebAssembly ([wllama](https://github.com/ngxson/wllama)). WebGPU is used when available. Messages never leave the device.
@@ -92,7 +105,7 @@ Homeroom is a static site. Any HTTPS static host works if it can send custom res
 
 ### Required headers
 
-`public/_headers` is picked up automatically by **Cloudflare Pages** and **Netlify**. For other hosts, send the same headers on every response:
+`public/_headers` is picked up automatically by **Cloudflare (Workers static assets or Pages)** and **Netlify**. For other hosts, send the same headers on every response:
 
 ```
 Cross-Origin-Opener-Policy: same-origin
@@ -139,8 +152,8 @@ A web page can only reach a model server if the server allows the page's origin 
 
 | Server | Allow Homeroom's origin |
 |---|---|
-| Ollama | `OLLAMA_ORIGINS=https://your-homeroom-domain ollama serve` (or set it in the Ollama service environment) |
-| vLLM | `vllm serve <model> --allowed-origins '["https://your-homeroom-domain"]'` |
+| Ollama | `OLLAMA_ORIGINS=https://llm.gulshadansari.in ollama serve` (or set it in the Ollama service environment) |
+| vLLM | `vllm serve <model> --allowed-origins '["https://llm.gulshadansari.in"]'` |
 
 To get HTTPS for a home server without opening ports, use Cloudflare Tunnel (optionally with Cloudflare Access service tokens, which Homeroom supports) or Tailscale Serve. If something is wrong, Homeroom explains what failed: CORS, mixed content, 401/403 or 404.
 
@@ -167,7 +180,60 @@ To get HTTPS for a home server without opening ports, use Cloudflare Tunnel (opt
 
 All notices are shown in the app under **Settings → About and acknowledgements**. Each model has its own license, which the app shows before every download; gated and non-open licenses need an explicit "I agree".
 
-## Live deployment
+## Build and hosting (production)
 
-Production: https://llm.gulshadansari.in, served by Cloudflare Workers static assets (no server code).
-`wrangler.toml` holds the config. Deploy with `npm run deploy` after `npx wrangler login`.
+Production runs at **https://llm.gulshadansari.in** on Cloudflare. GitHub stores the source code only. The live site does not depend on this repository or on any developer machine.
+
+```
+ source (this repo) ──npm run build──▶ dist/ ──wrangler deploy──▶ Cloudflare edge ──▶ llm.gulshadansari.in
+                                                                                         │
+                                       on-device models: browser ⇄ huggingface.co ───────┘ (direct, never via Cloudflare)
+```
+
+### How the build works
+
+`npm run build` runs `tsc -b` (type check) and then `vite build`. The output in `dist/` contains:
+
+- `index.html` plus hashed JS and CSS bundles in `assets/`.
+- `assets/wllama-*.wasm`: llama.cpp compiled to WebAssembly, about 10.8 MB (3.2 MB compressed). It is bundled and served from the same domain, so no CDN is used.
+- `assets/opfsWorker-*.js`: a fallback writer for model files on browsers without `createWritable`.
+- Files copied from `public/`: `_headers`, `sw.js` (offline app-shell cache), the manifest and icons.
+
+### How it is hosted
+
+- **Service:** Cloudflare Workers with static assets, the setup Cloudflare now recommends in place of classic Pages.
+  - Worker name: `homeroom-private-ai-web`.
+  - No Worker code runs. Cloudflare serves the files in `dist/` directly from its edge network.
+- **Config:** [`wrangler.toml`](wrangler.toml).
+  - `[assets] directory = "./dist"`: the files to serve.
+  - `not_found_handling = "single-page-application"`: unknown paths return `index.html`. The app uses hash routes, so this is a safety net.
+  - `routes = [{ pattern = "llm.gulshadansari.in", custom_domain = true }]`: binds the custom domain. Cloudflare creates the DNS record and TLS certificate automatically, because the `gulshadansari.in` zone is in the same Cloudflare account.
+  - The `*.workers.dev` address is disabled on purpose. Browser storage is tied to the address, so a second address would give users a separate, empty vault.
+- **Headers:** `public/_headers` is applied by Workers static assets, as on Pages. It sets COOP/COEP (multi-threaded WASM), the CSP, `Referrer-Policy` and `nosniff`.
+
+To verify after a deploy:
+
+```sh
+curl -sI https://llm.gulshadansari.in/ | grep -i cross-origin   # COOP + COEP must be present
+```
+
+### How to deploy
+
+```sh
+npx wrangler login     # once per machine, opens the browser for Cloudflare OAuth
+npm run deploy         # = npm run build && npx -y wrangler@4 deploy
+```
+
+Wrangler is run through `npx` and is not a project dependency. Deploys are manual: pushing to GitHub does **not** update the live site.
+
+To deploy automatically on every push, connect the repo in the Cloudflare dashboard: Workers & Pages → `homeroom-private-ai-web` → Settings → Build. Use build command `npm run build` and deploy command `npx wrangler deploy`.
+
+### What runs where
+
+| Piece | Where it runs |
+|---|---|
+| Website files | Cloudflare edge (static) |
+| Passcode, encryption, chats | The user's browser (IndexedDB, encrypted) |
+| On-device model files | The user's browser storage (OPFS), downloaded directly from huggingface.co |
+| Model inference | The user's device (WebAssembly or WebGPU) |
+| Remote servers (optional) | Wherever the user's Ollama or vLLM server runs. It must allow `https://llm.gulshadansari.in` (CORS) and use HTTPS unless it's on localhost. |
