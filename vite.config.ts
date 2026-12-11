@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Cross-origin isolation lets wllama use multi-threaded WebAssembly (SharedArrayBuffer).
-// Production hosts must send the same headers — see public/_headers and README.
+// Production (Vercel) sends the same headers: see vercel.json and README.
 const isolation = {
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Cross-Origin-Embedder-Policy': 'require-corp',

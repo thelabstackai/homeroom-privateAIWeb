@@ -1,6 +1,6 @@
 # Homeroom Private AI — Web
 
-**Try it: https://llm.gulshadansari.in**
+**Try it: https://homeroom.thelabstack.ai**  (also at https://chat.thelabstack.ai, which redirects there)
 
 A private AI chat that runs inside your browser:
 
@@ -48,7 +48,8 @@ There is no router, UI kit, Markdown, icon or date library. Those are small in-h
 | `src/core/` | Logic with no UI. Crypto and the vault (`vault.ts`), encrypted storage (`db.ts`), lockout rules, providers (`providers/`: Ollama, OpenAI-compatible, streaming parsers), model files (`models/`: Hugging Face client, GGUF reader, memory fit, OPFS, resumable transfer), and the wllama engine (`local/`). |
 | `src/app/` | Observable stores and controllers: `AppLock`, `Session` (exists only while unlocked), library, downloads, registry, chat, pals, benchmarks, settings. |
 | `src/ui/` | React screens. `kit.tsx` holds the shared components and `router.ts` the hash router. |
-| `public/` | `_headers` (security headers for the static host), manifest, icons, service worker. |
+| `public/` | Manifest, icons, service worker. |
+| `vercel.json` | Hosting config: security headers, caching, SPA fallback and the `chat.` → `homeroom.` redirect. |
 | `.orchestrator/`, `tools/` | Task specs and scripts for the local coding model used during development. |
 
 ## Security model
@@ -105,7 +106,7 @@ Homeroom is a static site. Any HTTPS static host works if it can send custom res
 
 ### Required headers
 
-`public/_headers` is picked up automatically by **Cloudflare (Workers static assets or Pages)** and **Netlify**. For other hosts, send the same headers on every response:
+Production sets them in `vercel.json` (see below). On any other host, send the same headers on every response:
 
 ```
 Cross-Origin-Opener-Policy: same-origin
@@ -148,12 +149,12 @@ types { application/wasm wasm; }
 
 ## Connecting your own server
 
-A web page can only reach a model server if the server allows the page's origin (CORS). When the page is on HTTPS, the server must also be on HTTPS, unless it runs on `localhost`.
+A web page can only reach a model server if the server allows the page's origin (CORS). Homeroom's origin is `https://homeroom.thelabstack.ai`; `chat.thelabstack.ai` redirects there, so it is the only origin you need to allow. When the page is on HTTPS, the server must also be on HTTPS, unless it runs on `localhost`.
 
 | Server | Allow Homeroom's origin |
 |---|---|
-| Ollama | `OLLAMA_ORIGINS=https://llm.gulshadansari.in ollama serve` (or set it in the Ollama service environment) |
-| vLLM | `vllm serve <model> --allowed-origins '["https://llm.gulshadansari.in"]'` |
+| Ollama | `OLLAMA_ORIGINS=https://homeroom.thelabstack.ai ollama serve` (or set it in the Ollama service environment). On macOS app installs: `launchctl setenv OLLAMA_ORIGINS https://homeroom.thelabstack.ai`, then restart Ollama. |
+| vLLM | `vllm serve <model> --allowed-origins '["https://homeroom.thelabstack.ai"]'` |
 
 To get HTTPS for a home server without opening ports, use Cloudflare Tunnel (optionally with Cloudflare Access service tokens, which Homeroom supports) or Tailscale Serve. If something is wrong, Homeroom explains what failed: CORS, mixed content, 401/403 or 404.
 
@@ -182,12 +183,12 @@ All notices are shown in the app under **Settings → About and acknowledgements
 
 ## Build and hosting (production)
 
-Production runs at **https://llm.gulshadansari.in** on Cloudflare. GitHub stores the source code only. The live site does not depend on this repository or on any developer machine.
+Production runs at **https://homeroom.thelabstack.ai** on Vercel. The code lives at [`thelabstackai/homeroom-privateAIWeb`](https://github.com/thelabstackai/homeroom-privateAIWeb), and Vercel builds and deploys every push to `main`. Pull requests get preview deployments.
 
 ```
- source (this repo) ──npm run build──▶ dist/ ──wrangler deploy──▶ Cloudflare edge ──▶ llm.gulshadansari.in
-                                                                                         │
-                                       on-device models: browser ⇄ huggingface.co ───────┘ (direct, never via Cloudflare)
+ GitHub (main) ──push──▶ Vercel: npm ci + npm run build ──▶ dist/ ──▶ Vercel edge ──▶ homeroom.thelabstack.ai
+                                                                                  chat.thelabstack.ai ─308─┘
+                                       on-device models: browser ⇄ huggingface.co (direct, never via Vercel)
 ```
 
 ### How the build works
@@ -197,43 +198,44 @@ Production runs at **https://llm.gulshadansari.in** on Cloudflare. GitHub stores
 - `index.html` plus hashed JS and CSS bundles in `assets/`.
 - `assets/wllama-*.wasm`: llama.cpp compiled to WebAssembly, about 10.8 MB (3.2 MB compressed). It is bundled and served from the same domain, so no CDN is used.
 - `assets/opfsWorker-*.js`: a fallback writer for model files on browsers without `createWritable`.
-- Files copied from `public/`: `_headers`, `sw.js` (offline app-shell cache), the manifest and icons.
+- Files copied from `public/`: `sw.js` (offline app-shell cache), the manifest and icons.
 
 ### How it is hosted
 
-- **Service:** Cloudflare Workers with static assets, the setup Cloudflare now recommends in place of classic Pages.
-  - Worker name: `homeroom-private-ai-web`.
-  - No Worker code runs. Cloudflare serves the files in `dist/` directly from its edge network.
-- **Config:** [`wrangler.toml`](wrangler.toml).
-  - `[assets] directory = "./dist"`: the files to serve.
-  - `not_found_handling = "single-page-application"`: unknown paths return `index.html`. The app uses hash routes, so this is a safety net.
-  - `routes = [{ pattern = "llm.gulshadansari.in", custom_domain = true }]`: binds the custom domain. Cloudflare creates the DNS record and TLS certificate automatically, because the `gulshadansari.in` zone is in the same Cloudflare account.
-  - The `*.workers.dev` address is disabled on purpose. Browser storage is tied to the address, so a second address would give users a separate, empty vault.
-- **Headers:** `public/_headers` is applied by Workers static assets, as on Pages. It sets COOP/COEP (multi-threaded WASM), the CSP, `Referrer-Policy` and `nosniff`.
+- **Service:** Vercel, static output only. No serverless functions run.
+- **Config:** [`vercel.json`](vercel.json).
+  - Build: `npm ci`, then `npm run build`; output `dist/`.
+  - Headers on every response: COOP/COEP (multi-threaded WASM), the CSP, HSTS, `Referrer-Policy`, `nosniff` and `Permissions-Policy`.
+  - Caching: `/assets/*` is immutable for a year; `sw.js`, `index.html` and the manifest are `no-cache`, so new deploys are picked up straight away.
+  - Unknown paths return `index.html`. The app uses hash routes, so this is a safety net.
+  - `chat.thelabstack.ai` permanently redirects to `homeroom.thelabstack.ai`. Browser storage is tied to the address, so serving the app on two addresses would give users two separate, empty vaults.
+- **Domains:** DNS for `thelabstack.ai` is on Cloudflare. Both subdomains are CNAME records to Vercel, set to **DNS only** (grey cloud).
+- **Other deployments:** `llm.gulshadansari.in` is a separate, older deployment from a different repository. Its vault is separate from this one.
+
+### How to set it up (once)
+
+1. In Vercel: **Add New → Project → Import** `thelabstackai/homeroom-privateAIWeb`. Vercel reads `vercel.json`; set **Settings → General → Node.js Version** to 22.x.
+2. In **Settings → Domains**, add `homeroom.thelabstack.ai` and `chat.thelabstack.ai`. For `chat`, you can leave it as a normal domain (the redirect in `vercel.json` handles it) or pick "Redirect to homeroom.thelabstack.ai (308)".
+3. In Cloudflare **DNS → Records**, add for each:
+
+   | Type | Name | Content | Proxy status |
+   |---|---|---|---|
+   | CNAME | `homeroom` | `cname.vercel-dns.com` (or the value Vercel shows) | DNS only |
+   | CNAME | `chat` | `cname.vercel-dns.com` (or the value Vercel shows) | DNS only |
 
 To verify after a deploy:
 
 ```sh
-curl -sI https://llm.gulshadansari.in/ | grep -i cross-origin   # COOP + COEP must be present
+curl -sI https://homeroom.thelabstack.ai/ | grep -i cross-origin          # COOP + COEP must be present
+curl -sI https://chat.thelabstack.ai/ | grep -i location   # → https://homeroom.thelabstack.ai/
 ```
-
-### How to deploy
-
-```sh
-npx wrangler login     # once per machine, opens the browser for Cloudflare OAuth
-npm run deploy         # = npm run build && npx -y wrangler@4 deploy
-```
-
-Wrangler is run through `npx` and is not a project dependency. Deploys are manual: pushing to GitHub does **not** update the live site.
-
-To deploy automatically on every push, connect the repo in the Cloudflare dashboard: Workers & Pages → `homeroom-private-ai-web` → Settings → Build. Use build command `npm run build` and deploy command `npx wrangler deploy`.
 
 ### What runs where
 
 | Piece | Where it runs |
 |---|---|
-| Website files | Cloudflare edge (static) |
+| Website files | Vercel edge network (static) |
 | Passcode, encryption, chats | The user's browser (IndexedDB, encrypted) |
 | On-device model files | The user's browser storage (OPFS), downloaded directly from huggingface.co |
 | Model inference | The user's device (WebAssembly or WebGPU) |
-| Remote servers (optional) | Wherever the user's Ollama or vLLM server runs. It must allow `https://llm.gulshadansari.in` (CORS) and use HTTPS unless it's on localhost. |
+| Remote servers (optional) | Wherever the user's Ollama or vLLM server runs. It must allow `https://homeroom.thelabstack.ai` (CORS) and use HTTPS unless it's on localhost. |

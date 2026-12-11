@@ -8,3 +8,4 @@ public/test-models/
 .orchestrator/queue.txt
 .orchestrator/queue.done
 .wrangler/
+.vercel/
