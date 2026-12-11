@@ -44,3 +44,5 @@ Carried over from the iPhone version of this project (same model, same reviewer)
   exists, say so in <<<NOTES>>>.
 - L23. (W04) With thinking on, you once spent the whole budget reasoning and emitted no files. Keep reasoning short
   and ALWAYS emit the files.
+- L24. (W06) When replacing a file, you changed typographic apostrophes (’) to straight ones (') in untouched lines.
+  Copy unchanged lines byte-for-byte, and keep ’ in user-facing text you write.

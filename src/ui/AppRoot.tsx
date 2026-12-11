@@ -5,6 +5,7 @@ import { LockScreen } from './lock/LockScreen';
 import { Onboarding } from './lock/Onboarding';
 import { Shell } from './Shell';
 import { Icon } from './icons';
+import { InstallPrompt } from './InstallPrompt';
 import type { Theme } from '../app/records';
 
 function useSystemDark(): boolean {
@@ -98,5 +99,5 @@ export function AppRoot() {
       </main>
     );
   }
-  return <FeedbackProvider>{started ? <LockGate /> : <Splash />}</FeedbackProvider>;
+  return <FeedbackProvider>{started ? <><LockGate /><InstallPrompt /></> : <Splash />}</FeedbackProvider>;
 }

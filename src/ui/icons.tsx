@@ -6,7 +6,7 @@ export type IconName =
   | 'chat' | 'cpu' | 'settings' | 'plus' | 'send' | 'stop' | 'image' | 'mic' | 'copy' | 'flag' | 'trash' | 'refresh'
   | 'chevronRight' | 'chevronDown' | 'back' | 'close' | 'lock' | 'shield' | 'server' | 'download' | 'pause' | 'play'
   | 'search' | 'check' | 'alert' | 'info' | 'user' | 'sparkles' | 'gauge' | 'edit' | 'more' | 'fingerprint' | 'upload'
-  | 'external' | 'delete';
+  | 'external' | 'delete' | 'share' | 'plusSquare';
 
 const paths: Record<IconName, string> = {
   chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z',
@@ -43,6 +43,8 @@ const paths: Record<IconName, string> = {
   edit: 'M4 20h4L19 9l-4-4L4 16v4ZM14 6l4 4',
   more: 'M5 12h.01M12 12h.01M19 12h.01',
   fingerprint: 'M12 11v3a8 8 0 0 1-2 5M8 7.5A5 5 0 0 1 17 11v2M5 10a7 7 0 0 1 1.5-4M7 14c0 2-.5 3.5-1.5 5M16 15.5c-.2 1.8-.8 3.4-1.7 4.7M19.5 9.5c.3 1 .5 2.2.5 3.5',
+  share: 'M12 3v12M8 7l4-4 4 4M7 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1',
+  plusSquare: 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM12 8v8M8 12h8',
   external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
 };
 

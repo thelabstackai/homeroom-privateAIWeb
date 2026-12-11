@@ -362,3 +362,23 @@ button.list-row:hover, a.list-row:hover { background: var(--surface-2); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- add to home screen card (mobile) ---------- */
+
+.install-card {
+  position: fixed; z-index: 45; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+  margin: 0 auto; max-width: 460px; display: flex; align-items: flex-start; gap: 12px; padding: 14px 8px 14px 14px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 12px 40px rgb(10 12 16 / 22%), var(--shadow); animation: install-in .35s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+.install-icon { width: 44px; height: 44px; border-radius: 11px; flex: none; box-shadow: var(--shadow); }
+.install-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.install-text strong { font-size: 15px; }
+.install-text p { margin: 0; line-height: 1.45; }
+.install-text .btn { align-self: flex-start; margin-top: 2px; }
+.install-inline-icon { display: inline-block; vertical-align: -3px; color: var(--accent); }
+@keyframes install-in { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .install-card { animation: none; } }
+.lock-screen { padding-bottom: calc(32px + env(safe-area-inset-bottom) + var(--install-space, 0px)); }
+.page { padding-bottom: calc(24px + env(safe-area-inset-bottom) + var(--install-space, 0px)); }
+.onboarding { padding-bottom: calc(24px + var(--install-space, 0px)); }
