@@ -8,6 +8,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "chat.thelabstack.ai"
+        }
+      ],
+      "destination": "https://homeroom.thelabstack.ai/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
